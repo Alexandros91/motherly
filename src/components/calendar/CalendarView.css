@@ -1,0 +1,222 @@
+.calendar-container {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  min-height: 500px;
+  height: auto;
+  width: 100%;
+  overflow: visible;
+}
+
+@media (max-width: 768px) {
+  .calendar-container {
+    padding: 12px;
+    border-radius: 16px;
+  }
+}
+
+.rbc-calendar {
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 500px;
+  height: 600px;
+}
+
+@media (max-width: 768px) {
+  .rbc-calendar {
+    min-height: 400px;
+    height: 500px;
+  }
+}
+
+.rbc-header {
+  padding: 12px 4px;
+  font-weight: 600;
+  color: #4A5568;
+  border-bottom: 2px solid #D3DFF2;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .rbc-header {
+    padding: 8px 2px;
+    font-size: 0.75rem;
+  }
+}
+
+.rbc-today {
+  background-color: rgba(232, 180, 200, 0.1);
+}
+
+.rbc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@media (max-width: 640px) {
+  .rbc-toolbar {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  
+  .rbc-toolbar .rbc-toolbar-label {
+    order: -1;
+    width: 100%;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  
+  .rbc-toolbar .rbc-btn-group {
+    display: flex;
+    gap: 4px;
+  }
+}
+
+.rbc-toolbar button {
+  color: #5A6B8C;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 12px;
+  background: rgba(216, 208, 240, 0.3);
+  transition: all 0.3s;
+  font-weight: 500;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .rbc-toolbar button {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    border-radius: 8px;
+  }
+}
+
+.rbc-toolbar button:hover {
+  background: linear-gradient(135deg, #E8B4C8 0%, #B8C9E8 100%);
+  color: white;
+  transform: scale(1.05);
+}
+
+.rbc-toolbar button.rbc-active {
+  background: linear-gradient(135deg, #E8B4C8 0%, #B8C9E8 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(232, 180, 200, 0.3);
+}
+
+.rbc-toolbar button:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(232, 180, 200, 0.2);
+}
+
+.rbc-month-view, .rbc-time-view, .rbc-agenda-view {
+  border: none;
+  border-radius: 16px;
+  overflow: auto;
+}
+
+.rbc-month-row {
+  overflow: hidden;
+}
+
+.rbc-event {
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 640px) {
+  .rbc-event {
+    padding: 2px 4px;
+    font-size: 0.7rem;
+  }
+}
+
+.rbc-event:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.rbc-event-label {
+  font-size: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .rbc-event-label {
+    font-size: 0.65rem;
+  }
+}
+
+.rbc-show-more {
+  color: #8FA4C4;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 4px;
+}
+
+@media (max-width: 640px) {
+  .rbc-show-more {
+    font-size: 0.7rem;
+    padding: 2px;
+  }
+}
+
+.rbc-off-range-bg {
+  background: rgba(200, 200, 200, 0.05);
+}
+
+.rbc-date-cell {
+  padding: 8px;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .rbc-date-cell {
+    padding: 4px;
+  }
+}
+
+.rbc-date-cell > a {
+  color: #5A6B8C;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 640px) {
+  .rbc-date-cell > a {
+    font-size: 0.75rem;
+  }
+}
+
+.rbc-time-slot {
+  border-top: 1px solid rgba(211, 223, 242, 0.3);
+}
+
+.rbc-current-time-indicator {
+  background-color: #E8B4C8;
+}
+
+.rbc-day-slot .rbc-time-slot {
+  border-top: 1px solid rgba(211, 223, 242, 0.3);
+}
+
+@media (max-width: 640px) {
+  .rbc-time-header-content {
+    font-size: 0.75rem;
+  }
+  
+  .rbc-time-content {
+    font-size: 0.75rem;
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "weeks": {
+    "1": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "2": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "3": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "4": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "5": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "6": {
+      "examinations": [
+        {
+          "name": "Τεστ εγκυμοσύνης αίματος",
+          "description": "Επιβεβαίωση με β-hCG"
+        }
+      ],
+      "doctorVisit": true,
+      "doctorVisitNotes": "Πρώτη επίσκεψη - επιβεβαίωση εγκυμοσύνης"
+    },
+    "7": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "8": {
+      "examinations": [
+        {
+          "name": "Πρώτη προγεννητική εξέταση",
+          "description": "Πλήρης εξέταση αίματος, ομάδα αίματος"
+        },
+        {
+          "name": "Υπερηχογραφία επιβεβαίωσης",
+          "description": "Επιβεβαίωση ενδομήτριας κύησης"
+        }
+      ],
+      "doctorVisit": true,
+      "doctorVisitNotes": "Πρώτη επίσημη προγεννητική επίσκεψη"
+    },
+    "9": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "10": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "11": {
+      "examinations": [
+        {
+          "name": "Αυχενική διαφάνεια (NT scan)",
+          "description": "Έλεγχος χρωμοσωμικών ανωμαλιών"
+        }
+      ],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "12": {
+      "examinations": [
+        {
+          "name": "Combined test",
+          "description": "Βιοχημικός έλεγχος PAPP-A και β-hCG"
+        }
+      ],
+      "doctorVisit": true,
+      "doctorVisitNotes": "Τέλος πρώτου τριμήνου - σημαντικός έλεγχος"
+    },
+    "13": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "14": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "15": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "16": {
+      "examinations": [
+        {
+          "name": "Τριπλό test",
+          "description": "Προαιρετικός βιοχημικός έλεγχος (AFP, hCG, uE3)"
+        }
+      ],
+      "doctorVisit": true,
+      "doctorVisitNotes": "Ρουτίνας έλεγχος"
+    },
+    "17": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "18": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "19": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "20": {
+      "examinations": [
+        {
+          "name": "Μορφολογικός υπέρηχος",
+          "description": "Λεπτομερής ανατομική εξέταση μωρού - πολύ σημαντικός"
+        }
+      ],
+      "doctorVisit": true,
+      "doctorVisitNotes": "Πολύ σημαντική - μορφολογικός έλεγχος"
+    },
+    "21": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "22": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "23": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "24": {
+      "examinations": [
+        {
+          "name": "Καμπύλη γλυκόζης (OGTT)",
+          "description": "Έλεγχος για διαβήτη κύησης"
+        },
+        {
+          "name": "Πλήρης αίματος",
+          "description": "Έλεγχος αιμοσφαιρίνης για αναιμία"
+        }
+      ],
+      "doctorVisit": true,
+      "doctorVisitNotes": "Έλεγχος διαβήτη κύησης"
+    },
+    "25": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "26": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "27": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "28": {
+      "examinations": [
+        {
+          "name": "Anti-D ανοσοσφαιρίνη",
+          "description": "Για Rh αρνητικές μητέρες"
+        }
+      ],
+      "doctorVisit": true,
+      "doctorVisitNotes": "Έναρξη τρίτου τριμήνου - συχνότερες επισκέψεις"
+    },
+    "29": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "30": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "31": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "32": {
+      "examinations": [
+        {
+          "name": "Έλεγχος ανάπτυξης",
+          "description": "Υπερηχογραφία για έλεγχο βάρους και θέσης"
+        }
+      ],
+      "doctorVisit": true,
+      "doctorVisitNotes": "Κάθε 2 εβδομάδες από εδώ"
+    },
+    "33": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "34": {
+      "examinations": [],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "35": {
+      "examinations": [
+        {
+          "name": "Καλλιέργεια στρεπτοκόκκου ομάδας Β",
+          "description": "Κολπικό-ορθικό επίχρισμα"
+        }
+      ],
+      "doctorVisit": false,
+      "doctorVisitNotes": ""
+    },
+    "36": {
+      "examinations": [
+        {
+          "name": "Εβδομαδιαία NST",
+          "description": "Καρδιοτοκογραφία για παρακολούθηση"
+        }
+      ],
+      "doctorVisit": true,
+      "doctorVisitNotes": "Εβδομαδιαίες επισκέψεις από εδώ"
+    },
+    "37": {
+      "examinations": [],
+      "doctorVisit": true,
+      "doctorVisitNotes": "Εβδομαδιαίος έλεγχος"
+    },
+    "38": {
+      "examinations": [],
+      "doctorVisit": true,
+      "doctorVisitNotes": "Εβδομαδιαίος έλεγχος"
+    },
+    "39": {
+      "examinations": [],
+      "doctorVisit": true,
+      "doctorVisitNotes": "Εβδομαδιαίος έλεγχος"
+    },
+    "40": {
+      "examinations": [],
+      "doctorVisit": true,
+      "doctorVisitNotes": "Τελικός έλεγχος πριν τον τοκετό"
+    }
+  }
+}
