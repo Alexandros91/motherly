@@ -6,11 +6,7 @@ export const notificationService = {
       .from('notifications')
       .select(`
         *,
-        calendar_events (
-          title,
-          event_date,
-          event_time
-        )
+        calendar_events (*)
       `)
       .eq('user_id', userId)
       .eq('is_read', false)
@@ -25,11 +21,7 @@ export const notificationService = {
       .from('notifications')
       .select(`
         *,
-        calendar_events (
-          title,
-          event_date,
-          event_time
-        )
+        calendar_events (*)
       `)
       .eq('user_id', userId)
       .order('notification_time', { ascending: false })
@@ -137,14 +129,9 @@ export const notificationService = {
       .from('notifications')
       .select(`
         *,
-        calendar_events (
-          title,
-          event_date,
-          event_time
-        )
+        calendar_events (*)
       `)
       .eq('user_id', userId)
-      .eq('is_read', false)
       .lte('notification_time', now)
       .order('notification_time', { ascending: false });
 
