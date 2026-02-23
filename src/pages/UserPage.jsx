@@ -8,7 +8,8 @@ import BodyChanges from "../components/user_page_components/BodyChanges";
 import TipsAndAdvice from "../components/user_page_components/TipsAndAdvice";
 import PregnancyCompletionModal from "../components/user_page_components/PregnancyCompletionModal";
 import { weekSummaries } from "../data/weekData";
-import { parseDateFromString, getTodayGreece } from '../utils/dateHelpers';
+import { parseDateFromString, getTodayGreece } from "../utils/dateHelpers";
+import { notificationService } from "../services/notificationService";
 
 function UserPage() {
   const { user } = useAuth();
@@ -46,6 +47,16 @@ function UserPage() {
           if (isPregnant && profileData.last_period_date) {
             const week = calculatePregnancyWeek(profileData.last_period_date);
             setCurrentWeek(week);
+            try {
+              const weekExaminations = weekSummaries[week]?.examinations || [];
+              await notificationService.createWeeklyExaminationNotification(
+                user.id,
+                week,
+                weekExaminations,
+              );
+            } catch (notifError) {
+              console.error("Error creating weekly notification:", notifError);
+            }
           } else if (isPregnant) {
             setCurrentWeek(1);
           }
@@ -63,7 +74,6 @@ function UserPage() {
     }
   }, [user]);
 
-
   const handlePregnancyCompletion = async (becameMother) => {
     try {
       await profileService.completePregnancy(user.id, becameMother);
@@ -77,7 +87,7 @@ function UserPage() {
   const tabs = [
     { id: "summary", label: "Σύνοψη εβδομάδας" },
     { id: "body", label: "Αλλαγές στο Σώμα σου" },
-    { id: "tips", label: "Προτάσεις και Tips" }
+    { id: "tips", label: "Προτάσεις και Tips" },
   ];
 
   if (isLoading) {
@@ -101,20 +111,32 @@ function UserPage() {
       <UserPageLayout>
         <div
           className="rounded-3xl shadow-xl p-8 sm:p-12 text-center animate-fadeIn"
-          style={{ background: "rgba(255,255,255,0.8)", backdropFilter: "blur(10px)" }}
+          style={{
+            background: "rgba(255,255,255,0.8)",
+            backdropFilter: "blur(10px)",
+          }}
         >
           <span className="text-6xl">👶</span>
-          <h2 className="text-2xl sm:text-3xl font-light mt-6 mb-4" style={{ color: "#4A5568" }}>
+          <h2
+            className="text-2xl sm:text-3xl font-light mt-6 mb-4"
+            style={{ color: "#4A5568" }}
+          >
             Καλωσήρθες στον πρώτο χρόνο!
           </h2>
-          <p className="text-base leading-relaxed mb-8 max-w-xl mx-auto" style={{ color: "#5A6B8C" }}>
-            Σύντομα θα βρεις εδώ πληροφορίες και συμβουλές για κάθε μήνα του πρώτου χρόνου του μωρού σου.
+          <p
+            className="text-base leading-relaxed mb-8 max-w-xl mx-auto"
+            style={{ color: "#5A6B8C" }}
+          >
+            Σύντομα θα βρεις εδώ πληροφορίες και συμβουλές για κάθε μήνα του
+            πρώτου χρόνου του μωρού σου.
           </p>
           <div
             className="rounded-2xl p-6 max-w-xl mx-auto"
             style={{ background: "rgba(211, 223, 242, 0.4)" }}
           >
-            <p className="text-sm" style={{ color: "#7B8AAA" }}>🚧 Περιεχόμενο υπό κατασκευή</p>
+            <p className="text-sm" style={{ color: "#7B8AAA" }}>
+              🚧 Περιεχόμενο υπό κατασκευή
+            </p>
           </div>
         </div>
       </UserPageLayout>
@@ -126,25 +148,46 @@ function UserPage() {
       <UserPageLayout>
         <div
           className="rounded-3xl shadow-xl p-8 sm:p-12 text-center animate-fadeIn"
-          style={{ background: "rgba(255,255,255,0.8)", backdropFilter: "blur(10px)" }}
+          style={{
+            background: "rgba(255,255,255,0.8)",
+            backdropFilter: "blur(10px)",
+          }}
         >
           <div
             className="w-20 h-20 mx-auto mb-6 rounded-full flex items-center justify-center"
-            style={{ background: "linear-gradient(135deg, #E8B4C8 0%, #B8C9E8 100%)" }}
+            style={{
+              background: "linear-gradient(135deg, #E8B4C8 0%, #B8C9E8 100%)",
+            }}
           >
             <span className="text-4xl">🌸</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-light mb-4" style={{ color: "#4A5568" }}>
+          <h2
+            className="text-2xl sm:text-3xl font-light mb-4"
+            style={{ color: "#4A5568" }}
+          >
             Καλώς ήρθες!
           </h2>
-          <p className="text-base sm:text-lg leading-relaxed mb-6 max-w-2xl mx-auto" style={{ color: "#5A6B8C" }}>
-            Το εκπαιδευτικό περιεχόμενο για την προετοιμασία εγκυμοσύνης θα είναι σύντομα διαθέσιμο. Μείνε κοντά μας!
+          <p
+            className="text-base sm:text-lg leading-relaxed mb-6 max-w-2xl mx-auto"
+            style={{ color: "#5A6B8C" }}
+          >
+            Το εκπαιδευτικό περιεχόμενο για την προετοιμασία εγκυμοσύνης θα
+            είναι σύντομα διαθέσιμο. Μείνε κοντά μας!
           </p>
-          <div className="rounded-2xl p-6 max-w-xl mx-auto" style={{ background: "rgba(211, 223, 242, 0.4)" }}>
-            <h3 className="text-lg font-semibold mb-3" style={{ color: "#4A5568" }}>
+          <div
+            className="rounded-2xl p-6 max-w-xl mx-auto"
+            style={{ background: "rgba(211, 223, 242, 0.4)" }}
+          >
+            <h3
+              className="text-lg font-semibold mb-3"
+              style={{ color: "#4A5568" }}
+            >
               Τι θα περιλαμβάνει;
             </h3>
-            <ul className="text-left space-y-2 text-sm sm:text-base" style={{ color: "#5A6B8C" }}>
+            <ul
+              className="text-left space-y-2 text-sm sm:text-base"
+              style={{ color: "#5A6B8C" }}
+            >
               <li>• Προετοιμασία για εγκυμοσύνη</li>
               <li>• Συμβουλές διατροφής και τρόπου ζωής</li>
               <li>• Εκπαιδευτικό υλικό για την εγκυμοσύνη</li>
@@ -185,7 +228,10 @@ function UserPage() {
 
       <div
         className="rounded-3xl shadow-xl p-2 sm:p-3"
-        style={{ background: "rgba(255,255,255,0.8)", backdropFilter: "blur(10px)" }}
+        style={{
+          background: "rgba(255,255,255,0.8)",
+          backdropFilter: "blur(10px)",
+        }}
       >
         <div className="grid grid-cols-3 gap-2">
           {tabs.map((tab) => (
@@ -193,7 +239,9 @@ function UserPage() {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`py-3 px-2 sm:px-4 rounded-2xl font-medium transition-all duration-300 text-xs sm:text-sm flex items-center justify-center gap-1 sm:gap-2 ${
-                activeTab === tab.id ? "shadow-lg scale-105" : "opacity-60 hover:opacity-100"
+                activeTab === tab.id
+                  ? "shadow-lg scale-105"
+                  : "opacity-60 hover:opacity-100"
               }`}
               style={{
                 background:
@@ -210,9 +258,7 @@ function UserPage() {
       </div>
 
       <div className="transition-all duration-300">
-        {activeTab === "summary" && (
-          <WeeklySummary currentWeek={currentWeek} />
-        )}
+        {activeTab === "summary" && <WeeklySummary currentWeek={currentWeek} />}
         {activeTab === "body" && (
           <BodyChanges
             currentWeek={currentWeek}

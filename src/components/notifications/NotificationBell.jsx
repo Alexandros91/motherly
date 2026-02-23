@@ -179,7 +179,7 @@ function NotificationBell() {
                   className="text-xs hover:underline transition-all"
                   style={{ color: "#D4A5B9" }}
                 >
-                  Καθαρισμός
+                  Καθαρισμός όλων
                 </button>
               </div>
             )}
