@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import ErrorMessage from "../components/user_page_components/ErrorMessage";
 import { useAuth } from "../hooks/useAuth";
 import { profileService } from "../services/profileService";
@@ -15,22 +15,23 @@ function ProfilePage() {
   const [profileData, setProfileData] = useState(null);
   const [showPregnancyEndedModal, setShowPregnancyEndedModal] = useState(false);
 
-  useEffect(() => {
-    loadProfile();
-  }, [user]);
-
-  const loadProfile = async () => {
+  const loadProfile = useCallback(async () => {
     try {
       setIsLoading(true);
       const data = await profileService.getUserProfile(user.id);
       setProfileData(data);
-    } catch (error) {
-      console.error("Error loading profile:", error);
+    } catch (err) {
+      console.error("Error loading profile:", err);
       setError("Σφάλμα φόρτωσης προφίλ");
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [user]);
+
+  useEffect(() => {
+    loadProfile();
+  }, [user, loadProfile]);
+
 
   const handleSave = async (updatedData) => {
     try {
