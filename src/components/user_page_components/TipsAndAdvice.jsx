@@ -163,52 +163,6 @@ function TipsAndAdvice({ currentWeek, weekData }) {
                 </div>
               ),
           )}
-
-          {(weekData?.doctorVisit || weekData?.examinations.length > 0) && (
-            <div
-              className="rounded-2xl p-6 mt-6"
-              style={{
-                background: "linear-gradient(135deg, #D3DFF2 0%, #F6DCE7 100%)",
-              }}
-            >
-              <h3
-                className="text-lg font-semibold mb-3 flex items-center gap-2"
-                style={{ color: "#4A5568" }}
-              >
-                <span className="text-2xl">🏥</span>
-                Επίσκεψη Γιατρού
-              </h3>
-              {weekData.doctorVisit && (
-                <p className="text-sm mb-3" style={{ color: "#5A6B8C" }}>
-                  {weekData.doctorVisitNotes}
-                </p>
-              )}
-              {weekData.examinations && weekData.examinations.length > 0 && (
-                <div className="space-y-2">
-                  <p
-                    className="text-xs font-semibold"
-                    style={{ color: "#7B8AAA" }}
-                  >
-                    Προγραμματισμένες εξετάσεις:
-                  </p>
-                  {weekData.examinations.map((exam, index) => (
-                    <div
-                      key={index}
-                      className="flex items-start gap-2 p-3 rounded-xl"
-                      style={{ background: "rgba(255,255,255,0.6)" }}
-                    >
-                      <span
-                        className="text-sm font-medium"
-                        style={{ color: "#4A5568" }}
-                      >
-                        • {exam.name}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
         </div>
       </div>
     </div>
